@@ -1,0 +1,9 @@
+max_steps: 120
+budget: 500
+resources: {fire_trucks: 5, paramedics: 4, police: 5, helicopters: 1}
+initial_fires: 6
+initial_casualties: 8
+agencies: 8
+fog_of_war: true           # POMDP mode enabled
+comms_degraded: true       # REQUEST_AID has random 30% failure chance
+description: "Mass casualty. Comms degraded. Fog of war active."

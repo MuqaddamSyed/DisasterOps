@@ -1,0 +1,8 @@
+max_steps: 50
+budget: 1000
+resources: {fire_trucks: 8, paramedics: 6, police: 4, helicopters: 2}
+initial_fires: 2          # zones start with fire_spread: 0.6
+initial_casualties: 2     # zones start with casualty_count: 8
+agencies: 3
+fog_of_war: false
+description: "Building fire downtown. Contain and treat."

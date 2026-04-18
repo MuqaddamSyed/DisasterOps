@@ -1,0 +1,59 @@
+name: disasterops
+version: "1.0.0"
+description: >
+  Multi-agency disaster response coordination environment. An AI agent acts
+  as an incident commander managing resources across a city grid during
+  cascading emergency scenarios.
+
+observation_space:
+  type: dict
+  properties:
+    grid:
+      type: array
+      shape: [10, 10]
+      description: City zones. Each zone has casualty_count, fire_spread, infrastructure_damage, resources_deployed
+    resources:
+      type: dict
+      properties:
+        fire_trucks: {type: integer, min: 0, max: 20}
+        paramedics: {type: integer, min: 0, max: 20}
+        police: {type: integer, min: 0, max: 20}
+        helicopters: {type: integer, min: 0, max: 5}
+    budget: {type: float, min: 0, max: 1000}
+    step: {type: integer}
+    fog_of_war: {type: array, shape: [10, 10], description: "1=visible 0=hidden"}
+
+action_space:
+  type: dict
+  actions:
+    - name: DEPLOY_UNIT
+      params: [zone_x, zone_y, unit_type]
+      cost: 10
+    - name: EVACUATE
+      params: [zone_x, zone_y]
+      cost: 20
+    - name: REQUEST_AID
+      params: [agency_type]
+      cost: 30
+      delay_steps: 3
+    - name: ESTABLISH_ICP
+      params: [zone_x, zone_y]
+      cost: 15
+    - name: REDIRECT_MEDEVAC
+      params: [zone_x, zone_y]
+      cost: 25
+    - name: DECLARE_SHORTAGE
+      params: [resource_type]
+      cost: 5
+
+reward:
+  formula: "0.35 * survival_rate + 0.25 * zone_clearance_speed + 0.25 * resource_efficiency + 0.15 * coordination_score"
+  range: [0, 1]
+
+tasks:
+  - id: single_incident
+    description: Single building fire, 3 agencies, 50 steps
+  - id: cascade
+    description: Earthquake + chemical spill, 5 agencies, 80 steps
+  - id: mass_casualty
+    description: Mass casualty event, fog_of_war enabled, 8 agencies, 120 steps

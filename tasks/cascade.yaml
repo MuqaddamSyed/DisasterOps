@@ -1,0 +1,15 @@
+max_steps: 80
+budget: 700
+resources: {fire_trucks: 6, paramedics: 5, police: 6, helicopters: 2}
+initial_fires: 4
+initial_casualties: 4
+agencies: 5
+fog_of_war: false
+simultaneous_events:
+  - type: chemical_spill
+    zone: [7, 3]
+    step_trigger: 15       # appears at step 15
+  - type: aftershock
+    affected_zones: random_3
+    step_trigger: 30
+description: "Earthquake triggers secondary chemical spill. Adapt."
